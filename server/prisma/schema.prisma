@@ -1,0 +1,24 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Invoice {
+  id            Int      @id @default(autoincrement())
+  customerName  String
+  customerPhone String
+  customerAddress String
+  invoiceNumber String
+  invoiceDate   String
+  paymentMethod String
+  tax           Float
+  discount      Float
+  subtotal      Float
+  total         Float
+  items         Json
+  createdAt     DateTime @default(now())
+}
