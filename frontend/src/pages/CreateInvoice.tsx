@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import html2pdf from "html2pdf.js";
+// import html2pdf from "html2pdf.js";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../assets/css/style.css";
@@ -57,12 +57,12 @@ const CreateInvoice: React.FC = () => {
     window.print();
   };
 
-  const handleDownloadPDF = () => {
-    const element = document.getElementById("invoiceContainer");
-    if (element) {
-      html2pdf().from(element).save("invoice.pdf");
-    }
-  };
+  // const handleDownloadPDF = () => {
+  //   const element = document.getElementById("invoiceContainer");
+  //   if (element) {
+  //     html2pdf().from(element).save("invoice.pdf");
+  //   }
+  // };
 
   const handleSaveInvoice = async () => {
     try {
@@ -269,7 +269,7 @@ const CreateInvoice: React.FC = () => {
       {/* Actions */}
       <div className="d-flex flex-column flex-md-row justify-content-end gap-2">
         <button className="btn btn-outline-secondary" onClick={handlePrint}>Print</button>
-        <button className="btn btn-primary" onClick={handleDownloadPDF}>Download PDF</button>
+        {/* <button className="btn btn-primary" onClick={handleDownloadPDF}>Download PDF</button> */}
         <button className="btn btn-success" onClick={handleSaveInvoice}>Save Invoice</button>
       </div>
     </div>
