@@ -66,7 +66,7 @@ const CreateInvoice: React.FC = () => {
 
   const handleSaveInvoice = async () => {
     try {
-      const response = await axios.post(`${process.env.API_KEY}/api/invoices`, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/invoices`, {
         customerName,
         customerPhone,
         customerAddress,
